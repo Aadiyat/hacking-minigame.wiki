@@ -6,8 +6,11 @@ The UI should resemble the UI in Fallout 3/4 as closely as possible.
 
 Image from Fallout 3: ![fallout3hackinggame](https://attackofthefanboy.com/wp-content/uploads/2018/11/fallout-terminal-computer-hacking-guide.jpg)
 
-# Phase 1
-Each word is 7 characters long. The two columns of words are independent of each other. Each column is 12 characters wide, and has 14 rows. Select 10 of the 14 rows at random to contain a word. Choose a random starting location between 0 and 12-word length
+The game can be broken up into the following React components (ignoring the columns of hexadecimal memory addresses):
+![HackingMiniGameComponents](https://i.pinimg.com/originals/e3/2c/f5/e32cf52afc791126234bdf74eca741fb.jpg)``
 
-# Next phase
-Start implementing word wrap around and overflow from one column to the next column.
+## Game requirements
+- In the original game, words can appear across lines and across columns. So the `Screen` component, which is one level higher than `Column` needs to generate the string characters (including special characters) and then distribute the characters across the `Columns `and `Lines `as props.
+`Screen `will also check if the selected word is the correct word.
+
+- The special characters include the four kinds of brackets, i.e (), {}, [] and <> . Finding matching opening and closing brackets in the same line with no other brackets in between has some special effects, such as resetting the number of tries or removing duds. Since we only need to check the characters within the same line, the `Line` component can handle this (resetting the number of tries or removing duds will likely be functions defined in `Screen `that are passed to `Line `as props)
