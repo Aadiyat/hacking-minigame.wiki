@@ -14,3 +14,5 @@ The game can be broken up into the following React components (ignoring the colu
 `Screen `will also check if the selected word is the correct word.
 
 - The special characters include the four kinds of brackets, i.e (), {}, [] and <> . Finding matching opening and closing brackets in the same line with no other brackets in between has some special effects, such as resetting the number of tries or removing duds. Since we only need to check the characters within the same line, the `Line` component can handle this (resetting the number of tries or removing duds will likely be functions defined in `Screen `that are passed to `Line `as props)
+
+- Each line has 12 characters, each column has 17 lines and there are 2 columns, which means there are are a total of 408 characters. There are usually 16 words. 
