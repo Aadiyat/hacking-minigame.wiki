@@ -26,11 +26,11 @@ Can generate these random indices using a recursive algorithm:
 
 let `wordIndices` be array of indices and `count `be the number of indices generated so far.
 
-    `generateWordIndices(wordIndices, start, end){`
-        `if ((end - start) > wordLength AND count < numWords){`
-            `rndIdx = random integer between start and end-1`
-            `wordIndices[count++] = rndIdx`
-            `generateWordIndices(wordIndices, start, rndIdx-wordLength)`
-            `generateWordIndices(wordIndices, rndIdx+wordLength+1, end)`
-        `}`
-    `}`
+    generateWordIndices(wordIndices, start, end){
+        if ((end - start) > wordLength AND count < numWords){
+            rndIdx = random integer between start and end-1
+            wordIndices[count++] = rndIdx
+            generateWordIndices(wordIndices, start, rndIdx-wordLength)
+            generateWordIndices(wordIndices, rndIdx+wordLength+1, end)
+        }
+    }
