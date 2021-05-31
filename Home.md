@@ -1,6 +1,6 @@
 This is a game in the style of the hacking minigame from Fallout 3 and Fallout 4. 
-It's a code-breaking game where the player must guess the correct secret word from a list of words of all the same length.
-If the player guesses wrong they will be told how many letters of the word they chose are the same as the corresponding letter in the secret word.
+
+The Terminal screen will display some words and several miscellaneous symbols. Every word is the same length, and clicking on one will tell the player how many letters out of their selection are in the right spot. For example, if the correct password was "benign" and the player clicked "design," the Terminal would return "4/6 correct."
 
 The UI should resemble the UI in Fallout 3/4 as closely as possible.
 
@@ -10,17 +10,18 @@ The game can be broken up into the following React components (ignoring the colu
 ![HackingMiniGameComponents](https://i.pinimg.com/originals/e3/2c/f5/e32cf52afc791126234bdf74eca741fb.jpg)``
 
 ## Game requirements
-- In the original game, words can appear across lines and across columns. So the `Screen` component, which is one level higher than `Column` needs to generate the string characters (including special characters) and then distribute the characters across the `Columns `and `Lines `as props.
+- In the original game, words can appear across lines and across columns. So the `Screen` component, which is one level higher than `Column` needs to generate the a string of symbols (including the miscellaneous symbols and the letters of the words) and then distribute the symbols across the `Columns `and `Lines `as props.
 `Screen `will also check if the selected word is the correct word.
 
-- The special characters include the four kinds of brackets, i.e (), {}, [] and <> . Finding matching opening and closing brackets in the same line with no other brackets in between has some special effects, such as resetting the number of tries or removing duds. Since we only need to check the characters within the same line, the `Line` component can handle this (resetting the number of tries or removing duds will likely be functions defined in `Screen `that are passed to `Line `as props)
+- The miscellaneous symbols include the four kinds of brackets, i.e (), {}, [] and <> . Finding matching opening and closing brackets in the same line with no other brackets in between has some special effects, such as resetting the number of tries or removing duds. Since we only need to check the symbols within the same line, the `Line` component can handle this (resetting the number of tries or removing duds will likely be functions defined in `Screen `that are passed to `Line `as props)
 
-- Each line has 12 characters, each column has 17 lines and there are 2 columns, which means there are are a total of 408 characters. There are usually 16 words. 
+- Each line has 12 symbols, each column has 17 lines and there are 2 columns, which means there are are a total of 408 symbols in the string.
+- There are usually 16-17 words. 
 
-### Generating the string of special characters and words
-Best idea so far is to create one long array of characters (call this `charArray`), which includes the words and special characters interspersed between them, and then divide the array into equally sized, non-overlapping pieces, and each piece will be one line.
+### Generating the string of symbols
+Best idea so far is to create one long array of characters (call this `symbolArray`), which includes the words and misc symbols interspersed between them, and then divide the array into equally sized, non-overlapping pieces, and each piece will be one line.
 
-Need to generate a random starting index for each word in `charArray` between 0 and (`charArrayLength` - `wordLength`).
+Need to generate a random starting index for each word in `symbolArray` between 0 and (`symbolArrayLength` - `wordLength`).
 The characters of the words cannot overlap, so subsequent starting indices must be at least `wordLength` apart.
 Can generate these random indices using a recursive algorithm:
 
