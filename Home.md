@@ -15,8 +15,10 @@ The game can be broken up into the following React components (ignoring the colu
 
 - The miscellaneous symbols include the four kinds of brackets, i.e (), {}, [] and <> . Finding matching opening and closing brackets in the same line with no other brackets in between has some special effects, such as resetting the number of tries or removing duds. Since we only need to check the symbols within the same line, the `Line` component can handle this (resetting the number of tries or removing duds will likely be functions defined in `Screen `that are passed to `Line `as props)
 
-- Each line has 12 symbols, each column has 17 lines and there are 2 columns, which means there are are a total of 408 symbols in the string.
-- There are usually 16-17 words. 
+- Each line has 12 symbols, each column has 16 lines and there are 2 columns, which means there are are a total of 384 symbols in the string.
+
+- There are usually 10-11 words
+
 
 ### Generating the string of symbols
 Best idea so far is to create one long array of characters (call this `symbolArray`), which includes the words and misc symbols interspersed between them, and then divide the array into equally sized, non-overlapping pieces, and each piece will be one line.
@@ -35,3 +37,8 @@ let `wordIndices` be array of indices and `count `be the number of indices gener
             generateWordIndices(wordIndices, rndIdx+wordLength+1, end)
         }
     }
+
+## Presentation Requirements:
+- Hovering over a symbol highlights the symbol
+    - If the symbol belongs to a word, highlights all the symbols of the word
+- The list that gives feedback to the player on how close the guess was must grow upwards from the bottom
