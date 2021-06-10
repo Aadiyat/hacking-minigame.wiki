@@ -42,3 +42,18 @@ let `wordIndices` be array of indices and `count `be the number of indices gener
 - Hovering over a symbol highlights the symbol
     - If the symbol belongs to a word, highlights all the symbols of the word
 - The list that gives feedback to the player on how close the guess was must grow upwards from the bottom
+- Each line of symbols has an associated memory address. These are purely decorative
+
+### Generating addresses
+The terminals in Fallout 3/4 show a memory address before each line. The memory addresses are presented in hexadecimal. The consecutive addresses are 8 bits apart, i.e. the terminal is byte addressable. The memory space is from 0x0000 through to 0xFFFF
+
+There are 32 lines visible in the terminal so the largest address of the first line is FFFF- (32*8) + 8.
+Moroever the starting address (and every subsequent address) must be a multiple of 8
+
+The following algorithm satisfies the above requirements:
+
+`byteSize = 8;`
+`maxAddress = 0xFFFF - (32*byteSize)+byteSize;`
+`startingAddress = Math.ceil(Math.random()*maxAddress)`
+`remainder = startingAddress%byteSize;`
+`startingAddress = startingAddress - remainder; // Remove remainder to ensure that the address is a multiple of 8`
