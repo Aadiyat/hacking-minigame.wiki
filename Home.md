@@ -17,10 +17,12 @@ There are usually 10-11 words
 2. The miscellaneous symbols include the four kinds of brackets, i.e (), {}, [] and <> . Finding matching opening and closing brackets in the same line with no other brackets in between has some special effects, such as resetting the number of tries or removing duds. Since we only need to check the symbols within the same line, the `Line` component can handle this (resetting the number of tries or removing duds will likely be functions defined in `Screen `that are passed to `Line `as props)
 3. When the user clicks on a symbol that is a letter of a word, the game should be able to detect which word was clicked on.
       The game should display the words that the user clicked on and show the likeness of the guesses with the password 
+4. The game should decrease the number of tries when the guess is incorrect
+5. The game should set win state to True when the guess is correct
 
 
-### Generating the string of symbols
-Best idea so far is to create one long array of characters (call this `symbolArray`), which includes the words and misc symbols interspersed between them, and then divide the array into equally sized, non-overlapping pieces, and each piece will be one line.
+### Requirement 1: Generating the string of symbols
+Best idea so far is to create one long array of characters (call this `symbolArray`), which includes the words (appearing immediately next to each other and in order) and misc symbols interspersed between the words, and then divide the array into equally sized, non-overlapping pieces, and each piece will be one line. This will allow the characters of a word to wrap around lines and columns.
 
 Need to generate a random starting index for each word in `symbolArray` between 0 and (`symbolArrayLength` - `wordLength`).
 The characters of the words cannot overlap, so subsequent starting indices must be at least `wordLength` apart.
@@ -37,13 +39,26 @@ let `wordIndices` be array of indices and `count `be the number of indices gener
         }
     }
 
-## Presentation Requirements:
-- Hovering over a symbol highlights the symbol
-    - If the symbol belongs to a word, highlights all the symbols of the word
-- The list that gives feedback to the player on how close the guess was must grow upwards from the bottom
-- Each line of symbols has an associated memory address. These are purely decorative
+Then we can break each word up into its individual characters and place them in order starting from its `startingIndex` as define in 'wordIndices' above up to `(starting index + wordLength) - 1`.
+Then, after all the words have been placed. Fill the empty positions of the array with randomly selected miscellaneous symbols
 
-### Generating addresses
+### Requirement 3: Checking if a symbol is part of a word
+The words are broken up into characters. When the user clicks on a character we need to find its index in the `symbolArray`. If this index is between the `startingIndex` of a word and `(starting index + wordLength)` then the character must belong to that word.
+e.g. suppose the word 'discard' has a starting index of 2 in the `symbolArray` and the array looks something like this: `% # d i s c a r d ( * % & ...` suppose the user clicks on 'c' which has index of 5 in the `symbolArray`. This index is between the `startingIndex` of 'discard' and `(startingIndex + wordLength) - 1` which means that the user clicked on the word discard. 
+
+## Presentation Requirements:
+1. Hovering over a symbol highlights the symbol
+    - If the symbol belongs to a word, highlights all the symbols of the word
+2. The list that gives feedback to the player on how close the guess was must grow upwards from the bottom
+3. Each line of symbols has an associated memory address. These are purely decorative
+
+### Requirement 1. Highlighting symbols and words
+This can be achieved using the same logic as for game requirement 3. Pass a prop to each symbol that determines whether it should be highlighted or not. If the symbol is part of a word, change the prop for every symbol that belongs to that word to highlight every symbol.
+
+### Requirement 2.
+This can be achieved with the use of a flex-box and using align-items: flex-end;
+
+### Requirement 3. Generating addresses
 The terminals in Fallout 3/4 show a memory address before each line. The memory addresses are presented in hexadecimal. The consecutive addresses are 8 bits apart, i.e. the terminal is byte addressable. The memory space is from 0x0000 through to 0xFFFF
 
 There are 32 lines visible in the terminal so the largest address of the first line is FFFF- (32*8) + 8.
