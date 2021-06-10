@@ -52,8 +52,8 @@ Moroever the starting address (and every subsequent address) must be a multiple 
 
 The following algorithm satisfies the above requirements:
 
-`byteSize = 8;`
-`maxAddress = 0xFFFF - (32*byteSize)+byteSize;`
-`startingAddress = Math.ceil(Math.random()*maxAddress)`
-`remainder = startingAddress%byteSize;`
-`startingAddress = startingAddress - remainder; // Remove remainder to ensure that the address is a multiple of 8`
+    byteSize = 8;
+    maxAddress = 0xFFFF - (32*byteSize)+byteSize;
+    startingAddress = Math.ceil(Math.random()*maxAddress)
+    remainder = startingAddress%byteSize;
+    startingAddress = startingAddress - remainder; // Remove remainder to ensure that the address is a multiple of 8
