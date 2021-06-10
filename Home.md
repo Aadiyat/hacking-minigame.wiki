@@ -10,14 +10,13 @@ The game can be broken up into the following React components (ignoring the colu
 ![HackingMiniGameComponents](https://i.pinimg.com/originals/e3/2c/f5/e32cf52afc791126234bdf74eca741fb.jpg)``
 
 ## Game requirements
-- In the original game, words can appear across lines and across columns. So the `Screen` component, which is one level higher than `Column` needs to generate the a string of symbols (including the miscellaneous symbols and the letters of the words) and then distribute the symbols across the `Columns `and `Lines `as props.
-`Screen `will also check if the selected word is the correct word.
+Each line has 12 symbols, each column has 16 lines and there are 2 columns, which means there are are a total of 384 symbols in the string.
+There are usually 10-11 words
 
-- The miscellaneous symbols include the four kinds of brackets, i.e (), {}, [] and <> . Finding matching opening and closing brackets in the same line with no other brackets in between has some special effects, such as resetting the number of tries or removing duds. Since we only need to check the symbols within the same line, the `Line` component can handle this (resetting the number of tries or removing duds will likely be functions defined in `Screen `that are passed to `Line `as props)
-
-- Each line has 12 symbols, each column has 16 lines and there are 2 columns, which means there are are a total of 384 symbols in the string.
-
-- There are usually 10-11 words
+1. The game should generate a string of randomly placed symbols with words interspersed at random locations. In the original game, words can appear across lines and across columns.
+2. The miscellaneous symbols include the four kinds of brackets, i.e (), {}, [] and <> . Finding matching opening and closing brackets in the same line with no other brackets in between has some special effects, such as resetting the number of tries or removing duds. Since we only need to check the symbols within the same line, the `Line` component can handle this (resetting the number of tries or removing duds will likely be functions defined in `Screen `that are passed to `Line `as props)
+3. When the user clicks on a symbol that is a letter of a word, the game should be able to detect which word was clicked on.
+      The game should display the words that the user clicked on and show the likeness of the guesses with the password 
 
 
 ### Generating the string of symbols
