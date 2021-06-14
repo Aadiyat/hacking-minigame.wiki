@@ -62,7 +62,7 @@ This can be achieved with the use of a flex-box and using align-items: flex-end;
 The terminals in Fallout 3/4 show a memory address before each line. The memory addresses are presented in hexadecimal. The consecutive addresses are 8 bits apart, i.e. the terminal is byte addressable. The memory space is from 0x0000 through to 0xFFFF
 
 There are 32 lines visible in the terminal so the largest address of the first line is FFFF- (32*8) + 8.
-Moroever the starting address (and every subsequent address) must be a multiple of 8
+Moreover, the starting address (and every subsequent address) must be a multiple of 8
 
 The following algorithm satisfies the above requirements:
 
