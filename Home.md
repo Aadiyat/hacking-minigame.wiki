@@ -4,7 +4,7 @@ The Terminal screen will display some words and several miscellaneous symbols. E
 
 The UI should resemble the UI in Fallout 3/4 as closely as possible.
 
-Image from Fallout 3: ![fallout3hackinggame](https://attackofthefanboy.com/wp-content/uploads/2018/11/fallout-terminal-computer-hacking-guide.jpg)
+Image from Fallout 4: ![fallout3hackinggame](https://cdn.gamer-network.net/2015/usgamer/f4_lock_01.jpg)
 
 The game can be broken up into the following React components (ignoring the columns of hexadecimal memory addresses):
 ![HackingMiniGameComponents](https://i.pinimg.com/originals/e3/2c/f5/e32cf52afc791126234bdf74eca741fb.jpg)``
