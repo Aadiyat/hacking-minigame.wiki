@@ -38,6 +38,28 @@ let `wordIndices` be array of indices and `count `be the number of indices gener
             generateWordIndices(wordIndices, rndIdx+wordLength+1, end)
         }
     }
+**Note:** As it so happens, this works but it biases indices to one side of the recursion tree. A better solution is to use an iterative breadth first approach shown below:
+
+    generateStartingIndices(){
+        let indices = Array(gameParameters.numWords);
+        let count = 0;
+
+        let queue = [];
+        queue.push({start:0, end:(gameParameters.symbolArrayLength-gameParameters.wordLength)});
+
+        while(count < gameParameters.numWords){
+            let range = queue.shift();
+            
+            if((range.end - range.start) > gameParameters.wordLength){
+                let rndIdx = Math.floor(range.start + Math.random()*(range.end-range.start));
+                indices[count++] = rndIdx;
+                queue.push({start:range.start, end:rndIdx - gameParameters.wordLength});
+                queue.push({start: rndIdx + gameParameters.wordLength + 1, end:range.end});
+            }
+        }
+
+        return indices;
+    }
 
 Then we can break each word up into its individual characters and place them in order starting from its `startingIndex` as define in 'wordIndices' above up to `(starting index + wordLength) - 1`.
 Then, after all the words have been placed. Fill the empty positions of the array with randomly selected miscellaneous symbols
