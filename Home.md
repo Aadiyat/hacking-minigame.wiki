@@ -38,7 +38,7 @@ let `wordIndices` be array of indices and `count `be the number of indices gener
             generateWordIndices(wordIndices, rndIdx+wordLength+1, end)
         }
     }
-**Note:** As it so happens, this works but it biases indices to one side of the recursion tree. A better solution is to use an iterative breadth first approach shown below:
+**Note:** As it so happens, this works but this is akin to a depth first search and it biases indices to one side of the recursion tree. A better solution is to use an iterative breadth first approach shown below:
 
     generateStartingIndices(){
         let indices = Array(gameParameters.numWords);
